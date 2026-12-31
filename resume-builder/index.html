@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build an ATS-friendly resume with live preview and PDF export.">
+<title>Resume Builder</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Resume Builder</h1>
+  <span id="saved" role="status"></span>
+  <div class="actions">
+    <button data-act="sample">Load sample</button>
+    <button data-act="export">Export JSON</button>
+    <label class="btn">Import JSON<input type="file" id="import" accept=".json" hidden></label>
+    <button data-act="reset">Reset</button>
+    <button class="primary" data-act="print">Save as PDF</button>
+  </div>
+</header>
+<nav class="tabs" aria-label="View">
+  <button data-view="edit" class="on">Edit</button><button data-view="view">Preview</button>
+</nav>
+<main>
+  <section id="editor" aria-label="Editor"></section>
+  <section class="stage" aria-label="Preview">
+    <div class="tools">
+      <label>Template <select data-set="template"><option value="classic">Classic</option><option value="modern">Modern</option><option value="compact">Compact</option><option value="two">Two-column</option></select></label>
+      <label>Colour <input type="color" data-set="accent"></label>
+      <label>Font <select data-set="font"><option value="sans">Sans</option><option value="serif">Serif</option></select></label>
+      <label>Size <select data-set="size"><option>10</option><option>11</option><option>12</option></select></label>
+      <label>Zoom <input type="range" id="zoom" min="40" max="130" value="80"></label>
+    </div>
+    <p id="fit" class="fit" role="status"></p>
+    <div class="scroll"><div id="preview" class="paper"></div></div>
+    <details class="box"><summary>ATS check <b id="score"></b></summary>
+      <label>Target role <select data-set="role"><option value="web">Web developer</option><option value="data">Data analyst</option><option value="support">IT support</option></select></label>
+      <ul id="issues"></ul>
+    </details>
+    <details class="box"><summary>Saved versions</summary>
+      <button data-act="version">Save copy as version</button><ul id="versions"></ul>
+    </details>
+    <details class="box"><summary>Text version</summary><pre id="text"></pre></details>
+  </section>
+</main>
+<script src="./script.js"></script>
+</body>
+</html>
